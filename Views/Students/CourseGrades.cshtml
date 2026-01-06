@@ -1,0 +1,45 @@
+@model IEnumerable<ProjectModelViewController.Models.CourseHasStudent>
+
+@{
+    ViewData["Title"] = "Student's Grades";
+}
+<div class="card h-100 border-secondary-subtle shadow">
+    <div class="card-body">
+        <form asp-controller="Students" asp-action="CourseGrades" method="get">
+            <div class="mb-3">
+                <label class="form-label small">Enter the students registration number:</label>
+                <input type="number" name="studentId" class="form-control" placeholder="e.g. 2024001" required />
+            </div>
+            <div class="d-grid">
+                <button type="submit" class="btn btn-success" style="background-color: lightblue; border: 1px solid #b3e5fc; color: black">View Grades</button>
+            </div>
+        </form>
+    </div>
+</div>
+<div class="container mt-4">
+    <h2 class="mb-4">Grade Report</h2>
+
+    <table class="table table-bordered shadow-sm text-center">
+        <thead class="table-dark">
+        <tr>
+            <th class="text-center" style="width: 33.33%">Course</th>
+            <th class="text-center" style="width: 33.33%">Semester</th>
+            <th class="text-center" style="width: 33.33%">Grade</th>
+        </tr>
+        </thead>
+            <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Course?.CourseTitle</td>
+                    <td>@item.Course?.CourseSemester</td>
+                    <td>
+                        <span class="badge @(item.GradeCourseStudent >= 5 ? "bg-success" : "bg-danger")">
+                            @(item.GradeCourseStudent?.ToString() ?? "Ν/Α")
+                        </span>
+                    </td>
+                </tr>
+            }
+            </tbody>
+    </table>
+</div>

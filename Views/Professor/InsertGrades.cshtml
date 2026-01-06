@@ -1,0 +1,44 @@
+@model IEnumerable<ProjectModelViewController.Models.CourseHasStudent>
+
+@{
+    ViewData["Title"] = "Grade submission";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Grade submission : @ViewBag.CourseTitle</h2>
+
+    <form asp-action="SaveGrades" method="post">
+        <input type="hidden" name="courseId" value="@ViewBag.CourseId" />
+        <table class="table table-bordered shadow-sm text-center">
+            <thead class="table-dark">
+            <tr>
+                <th style="width: 30%">Students Number</th>
+                <th style="width: 40%">Full Name</th>
+                <th style="width: 30%">Grade (0-10)</th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="text-center">@item.StudentsRegistrationNumber</td>
+                    <td>@item.Student?.Surname @item.Student?.Name</td>
+                    <td>
+                        <input type="number"
+                               name="grades[@item.StudentsRegistrationNumber]"
+                               class="form-control"
+                               step="0.5" min="0" max="10" required/>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+@if (Model.Any())
+        {
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-success btn-lg px-5" style="background-color: lightblue; border: 1px solid #b3e5fc; color: black">Save</button>
+                <a asp-action="SelectCourse" class="btn btn-secondary btn-lg">Cancel</a>
+            </div>
+        }
+    </form>
+</div>

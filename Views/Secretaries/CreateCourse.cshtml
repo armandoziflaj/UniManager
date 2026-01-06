@@ -1,0 +1,55 @@
+@model ProjectModelViewController.Models.Course
+
+@{
+    ViewData["Title"] = "New Course Registration";
+}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow border-0">
+                <div class="card-header text-white text-center pt-3" style="background-color: cornflowerblue;">
+                    <h4><i class="fas fa-book"></i> New Course Registration </h4>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="CreateCourse" method="post">
+                        
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="CourseTitle" class="form-label fw-bold">Course Title</label>
+                            <input asp-for="CourseTitle" class="form-control" />
+                            <span asp-validation-for="CourseTitle" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="CourseSemester" class="form-label fw-bold">Semester</label>
+                            <input asp-for="CourseSemester" class="form-control" type="number" min="1" max="10" />
+                            <span asp-validation-for="CourseSemester" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label asp-for="ProfessorsAfm" class="form-label fw-bold">Professor</label>
+                            <select asp-for="ProfessorsAfm" class="form-select" asp-items="ViewBag.professors">
+                                <option value="">-- Select from the list --</option>
+                            </select>
+                            <span asp-validation-for="ProfessorsAfm" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-lg" style="background-color: lightblue; border: 1px solid #b3e5fc; color: black">
+                                <i class="fas fa-save"></i> Save Course
+                            </button>
+                            <button type="reset" class="btn btn-outline-secondary" >
+                                <i class="fas fa-plus-circle"></i> Cancel
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

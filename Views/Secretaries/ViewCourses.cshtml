@@ -1,0 +1,29 @@
+@model IEnumerable<ProjectModelViewController.Models.Course>
+
+@{
+    ViewData["Title"] = "All Courses";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">All Courses</h2>
+
+    <table class="table table-bordered shadow-sm text-center">
+        <thead class="table-dark">
+        <tr>
+            <th>Course Title</th>
+            <th>Semester Semester</th>
+            <th>Professor</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.CourseTitle</td>
+                <td>@item.CourseSemester</td>
+                <td>@item.Professor?.Surname @item.Professor?.Name</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

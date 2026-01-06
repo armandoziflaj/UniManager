@@ -1,0 +1,24 @@
+@model IEnumerable<ProjectModelViewController.Models.Course>
+@{
+    ViewData["Title"] = "Select Course for Viewing Grades";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Select Course for Viewing Grades</h2>
+    <div class="row justify-content-center">
+        @foreach (var course in Model)
+        {
+            <div class="col-md-4 mb-3">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">@course.CourseTitle</h5>
+                        <a asp-action="ViewGrades" asp-route-courseId="@course.Id" 
+                           class="btn btn-primary" style="background-color: lightblue; border: 1px solid #b3e5fc; color: black">Show Grades</a>
+                        <a asp-action="InsertGrades" asp-route-courseId="@course.Id" 
+                           class="btn btn-primary" style="background-color: lightblue; border: 1px solid #b3e5fc; color: black">Submit Grades</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

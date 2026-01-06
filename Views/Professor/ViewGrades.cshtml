@@ -1,0 +1,32 @@
+@model IEnumerable<ProjectModelViewController.Models.CourseHasStudent>
+
+@{
+    ViewData["Title"] = "Student's Grades per semester";
+    var courseName = Model.FirstOrDefault()?.Course?.CourseTitle ?? "Course";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">@courseName Report</h2>
+
+    <table class="table table-bordered shadow-sm text-center">
+        <thead class="table-dark">
+        <tr>
+            <th>Student</th>
+            <th>Grade</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Student?.Name</td>
+                <td>
+                    <span class="badge @(item.GradeCourseStudent >= 5 ? "bg-success" : "bg-danger")">
+                        @(item.GradeCourseStudent?.ToString() ?? "Ν/Α")
+                    </span>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
