@@ -19,7 +19,7 @@
         @foreach (var item in Model)
         {
             <tr>
-                <td>@item.Student?.Name</td>
+                <td>@item.Student?.Name @item.Student?.Surname</td>
                 <td>
                     <span class="badge @(item.GradeCourseStudent >= 5 ? "bg-success" : "bg-danger")">
                         @(item.GradeCourseStudent?.ToString() ?? "Ν/Α")

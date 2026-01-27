@@ -36,9 +36,11 @@ public class ProfessorController(ApplicationDbContext context) : Controller
             .Where(c => c.CourseId == courseId && c.GradeCourseStudent == null)
             .ToListAsync();
 
-        if (studentsWithoutGrade.Count != 0) return View(studentsWithoutGrade);
-        TempData["ErrorMessage"] = "No students available for grade submission for this course.";
-        return  RedirectToAction("SelectCourse");
+        if (studentsWithoutGrade.Count == 0)
+        {
+            TempData["ErrorMessage"] = "No students available for grade submission for this course.";
+            return  RedirectToAction("SelectCourse");
+        }
         
         ViewBag.CourseId = courseId;
         ViewBag.CourseTitle = studentsWithoutGrade.FirstOrDefault()?.Course?.CourseTitle;

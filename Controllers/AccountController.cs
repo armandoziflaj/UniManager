@@ -21,13 +21,13 @@ public class AccountController(ApplicationDbContext context) : Controller
             TempData["ErrorMessage"] = "Username is incorrect";
             return View(model);
         }
-
+        
         if (user.Password != model.Password)
         {
             TempData["ErrorMessage"] = "Password is incorrect";
             return View(model);
         }
-
+        
         TempData["SuccessMessage"] = "Welcome back, " + user.Username;
         return RedirectToAction("Index", "Home");
     }
